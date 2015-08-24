@@ -16,4 +16,4 @@ As stated before, the performance on a single core is slightly improved (at the 
 
 
 
-<a href="https://github.com/gpunti/RoaringBitmap/blob/thread-safety/doc/ConcurrentBitmap.png"><img src="https://github.com/gpunti/RoaringBitmap/blob/thread-safety/doc/ConcurrentBitmap.png" align="center" width="1024" ></a>
+<a href="https://github.com/gpunti/RoaringBitmap/blob/thread-safety/doc/ConcurrentBitmap.png"><img src="https://github.com/gpunti/RoaringBitmap/blob/thread-safety/doc/ConcurrentBitmap.png" align="center" width="1280" ></a>

@@ -14,4 +14,6 @@ Iterating on a ConcurrentBitmap is quite different from iterating in a single-th
 
 As stated before, the performance on a single core is slightly improved (at the cost of more memory usage) but the real improvement is shown when using all the cores. The following shows the number of concurrent operations being held. 1/3 of operations are contains() and 2/3 are a combination of add() and remove() that keeps the desired density of 30% ( 30M integers in the 100M range ). Not surprising the maximum througput is achieved when using 8 threads on a 8 virtual-core machine ( i7 mac laptop )
 
-![](https://github.com/gpunti/RoaringBitmap/blob/thread-safety/doc/ConcurrentBitmap.png|width=700px)
+![](https://github.com/gpunti/RoaringBitmap/blob/thread-safety/doc/ConcurrentBitmap.png)
+
+<a href="url"><img src="https://github.com/gpunti/RoaringBitmap/blob/thread-safety/doc/ConcurrentBitmap.png" align="center" width="1024" ></a>

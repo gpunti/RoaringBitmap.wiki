@@ -2,6 +2,8 @@ An attempt was made to keep the original array of containers, but that required 
 
 ConcurrentHashMap has already the locking mechanism build in and optimized for concurrent reads and writes. Also the access is faster than the list, as no binary search must be performed. Of course this comes at the price of more memory usage overhead, specifically 40 bytes per map entry, plus (16-2) for the difference between Short and short. Totally accounting for +54 bytes per entry in the highLowContainer. For the BitmapContainer this is a 0,65% memory overhead which is not much. For the ArrayContainer it dependes on its size; the smaller the array the bigger the overhead ( but also smaller in absolute numbers as it's a bigger percentage of a smaller amount ).
 
+Then there's the container level ReadWriteLocks which takes 120 bytes each ( and that they are necessary in a concurrent bitmap regardless using a map or an array to store the containers)
+
 It was also considered checking the bit existence in the container before setting or removing it. This would avoid us having to write-lock the container without any need. This enhancement though required two bitmap accesses per transaction and showed no performance improvement at all, even when all add() and remove() didn't modify the container.
 
 Iterating on a ConcurrentBitmap is quite different from iterating in a single-threaded bitmap. When iterating a ConcurrentBitmap the bitmap itself is being modified concurrently. In fact while iterating and moving from one container to the next the whole bitmap might have completely changed. The ConcurrentBitmap iterator guarantees the following:
